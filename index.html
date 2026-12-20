@@ -1509,13 +1509,14 @@ setTimeout(ctr,400);
 #uo.off i{background:#78a5a1;box-shadow:none;animation:none}
 #uo b{font:700 14px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--t);letter-spacing:.04em;font-variant-numeric:tabular-nums;text-shadow:0 0 10px color-mix(in srgb,var(--t) 55%,transparent)}
 html.calm #uo i{animation:none}
-@media(max-width:560px){#uo{left:12px;bottom:calc(88px + env(safe-area-inset-bottom));height:26px;padding:0 11px;font-size:10px}#uo b{font-size:12px}}
+@media(max-width:560px){#uo{position:static;flex:0 0 auto;height:28px;padding:0 13px;font-size:10px;background:rgba(4,10,10,.6)}#uo b{font-size:13px}#meta #uo{margin:0!important}}
 </style>
 <script>(()=>{
 /* Users Online: contor în timp real (WebSocket către Worker-ul Cloudflare). Trimite doar un id aleator, fără date personale. */
 const HOST="robrun.raresqq.workers.dev",web=/^https?:$/.test(location.protocol),base=window.__UO||(web?location.host:HOST),proto=window.__UO?"ws":(location.protocol==="http:"?"ws":"wss");
 let id="";try{id=localStorage.getItem("rr-uid")||"";if(!/^\w{8,40}$/.test(id)){const a=new Uint8Array(12);crypto.getRandomValues(a);id=[...a].map(x=>x.toString(16).padStart(2,"0")).join("");localStorage.setItem("rr-uid",id)}}catch(e){id=Math.random().toString(36).slice(2)+Date.now().toString(36)}
 const el=document.createElement("div");el.id="uo";el.setAttribute("aria-label","Users Online");el.innerHTML='<i></i><span>Users Online</span><b>–</b>';document.body.appendChild(el);
+{const mq=matchMedia("(max-width:560px)"),place=()=>{const m=document.getElementById("meta");if(mq.matches&&m){if(el.parentNode!==m)m.appendChild(el)}else if(el.parentNode!==document.body)document.body.appendChild(el)};place();mq.addEventListener&&mq.addEventListener("change",place);addEventListener("load",place);setTimeout(place,1500);setTimeout(place,4000)}
 const nb=el.querySelector("b");let ws=null,ping=0,fails=0,hid=0,everOpen=false;
 const show=n=>{if(typeof n!=="number"||!isFinite(n))return;nb.textContent=Math.max(1,Math.round(n)).toLocaleString("en-US");el.classList.add("on");el.classList.remove("off")};
 const close=()=>{clearInterval(ping);if(ws){ws.onclose=null;try{ws.close(1000)}catch(e){}ws=null}};
