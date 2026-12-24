@@ -1611,7 +1611,6 @@ function item(a){const i=info(a);const ic=a[2]?'<img class="rr" loading="lazy" d
  return '<div class="agr" style="--rc:'+i.col+'"><b class="agy">'+fmt(a[0])+'<small>ani</small></b><span class="agi">'+ic+'</span><div class="agn"><b>'+esc(a[1])+'</b><small>'+esc(i.type)+'</small></div></div>'}
 window.agMount=(host,s)=>{const L=AG.filter(a=>!s||(a[1]+" "+info(a).type+" "+a[0]).toLowerCase().includes(s));
  host.className="ag";
- host.innerHTML='<div class="agh"><div><p>La câți ani de Jail Time se deblochează fiecare item din Authority Guide.</p><small>Sursa: Authority Guide, Official Contraband &amp; Equipment Valuation Index.</small></div><span class="agc">'+L.length+' iteme</span></div>'+
-  (L.length?'<div class="agl" style="--n:'+Math.ceil(L.length/2)+'">'+L.map(item).join("")+'</div>':'<div class="age">Niciun rezultat.</div>')};
+ host.innerHTML=(L.length?'<div class="agl" style="--n:'+Math.ceil(L.length/2)+'">'+L.map(item).join("")+'</div>':'<div class="age">Niciun rezultat.</div>')};
 })();</script>
 </body></html>
